@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070b18">
+  <meta name="description" content="AgentShield is a proposed governance layer that helps teams control what autonomous AI agents can do.">
+  <title>AgentShield — Let AI act. Keep control.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <header class="nav wrap">
+    <a class="brand" href="#"><span class="brand-mark">A</span> Agent<span>Shield</span></a>
+    <nav><a href="#platform">Platform</a><a href="#architecture">Architecture</a><a href="#trust">Trust model</a><a href="#roadmap">Roadmap</a></nav>
+    <a class="nav-cta" href="#demo">Try the demo <span>↗</span></a>
+  </header>
+  <main>
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> AI GOVERNANCE & SECURITY</div>
+        <h1>Let AI act.<br><em>Keep control.</em></h1>
+        <p class="hero-lead">A proposed security and governance layer for autonomous AI agents — enforcing policy before actions reach your tools, data, and systems.</p>
+        <div class="hero-actions"><a class="button primary" href="#demo">Explore live simulation <span>↗</span></a><a class="button ghost" href="#architecture">See architecture</a></div>
+        <div class="hero-note"><span class="pulse"></span> POLICY-FIRST · HUMAN-ALIGNED · AUDIT-READY</div>
+      </div>
+      <div class="hero-visual glass">
+        <div class="visual-top"><span>AGENTSHIELD / CONTROL PLANE</span><span class="live"><i></i> SIMULATION</span></div>
+        <div class="orbital"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="core"><span>AS</span></div><div class="sat sat-one">AI</div><div class="sat sat-two">✓</div><div class="sat sat-three">API</div></div>
+        <div class="visual-status"><div><small>POLICY ENGINE</small><strong><b class="green-dot"></b> Monitoring</strong></div><div><small>APPROVAL GATE</small><strong>Human review</strong></div><div><small>EXECUTION</small><strong>Controlled</strong></div></div>
+        <div class="scanline"></div>
+      </div>
+    </section>
+    <section class="metrics wrap">
+      <div><strong>01</strong><span>Intercept actions</span></div><div><strong>02</strong><span>Evaluate policies</span></div><div><strong>03</strong><span>Route for approval</span></div><div><strong>04</strong><span>Record decisions</span></div>
+    </section>
+    <section id="platform" class="section wrap">
+      <div class="section-heading"><div><div class="eyebrow">THE CONTROL LAYER</div><h2>Autonomy needs <em>guardrails.</em></h2></div><p>AgentShield is designed to sit between an AI agent and the tools it can invoke, making every action subject to explicit rules.</p></div>
+      <div class="feature-grid">
+        <article class="feature glass"><div class="feature-icon">⌘</div><h3>Deterministic policy checks</h3><p>Validate tool, identity, parameters and context against explicit rules before an action proceeds.</p><span>01 / POLICY</span></article>
+        <article class="feature glass"><div class="feature-icon">◈</div><h3>Credential isolation</h3><p>Keep sensitive credentials outside the agent context and expose only narrowly scoped capabilities.</p><span>02 / SECRETS</span></article>
+        <article class="feature glass"><div class="feature-icon">◎</div><h3>Human approval gates</h3><p>Route sensitive or high-impact operations to a human decision before execution.</p><span>03 / OVERSIGHT</span></article>
+        <article class="feature glass"><div class="feature-icon">▤</div><h3>Auditable decisions</h3><p>Capture policy outcomes and approval events to support investigation and accountability.</p><span>04 / AUDIT</span></article>
+        <article class="feature glass"><div class="feature-icon">◷</div><h3>Velocity controls</h3><p>Apply request limits and cumulative budgets to help contain repeated or bursty actions.</p><span>05 / RATE LIMITS</span></article>
+        <article class="feature glass"><div class="feature-icon">◇</div><h3>Security digital twin</h3><p>Model policy outcomes and explore how proposed controls would respond to agent actions.</p><span>06 / SIMULATION</span></article>
+      </div>
+    </section>
+    <section id="architecture" class="section architecture">
+      <div class="wrap"><div class="eyebrow">SYSTEM DESIGN</div><h2>One controlled path<br>from intent to <em>execution.</em></h2>
+        <div class="arch-flow"><div class="arch-node"><small>01 / SOURCE</small><strong>AI Agent</strong><span>Plans a tool call</span></div><div class="flow-arrow">→</div><div class="arch-node highlight"><small>02 / ENFORCEMENT</small><strong>AgentShield PEP</strong><span>Identity · schema · policy</span></div><div class="flow-arrow">→</div><div class="arch-node"><small>03 / DESTINATION</small><strong>Protected tools</strong><span>APIs · data · systems</span></div></div>
+        <div class="support-flow"><div>↳ Approval service <span>Human decision for sensitive writes</span></div><div>↳ Secrets broker <span>Scoped credential access</span></div><div>↳ Audit ledger <span>Decision and event records</span></div></div>
+      </div>
+    </section>
+    <section id="trust" class="section wrap">
+      <div class="section-heading"><div><div class="eyebrow">CONFIDENTIAL COMPUTING</div><h2>Trust the code.<br><em>Verify the environment.</em></h2></div><p>Proposed hardening direction: isolate the security-critical policy and key-release components in a Trusted Execution Environment.</p></div>
+      <div class="trust-panel glass"><div class="trust-copy"><div class="tag">PROPOSED ARCHITECTURE · NOT YET IMPLEMENTED</div><h3>TEE-protected security core</h3><p>Azure Confidential Computing could host an attested security core. A remote verifier checks platform evidence and measured code before a key-management service releases limited secrets.</p><ul><li>Remote attestation before key release</li><li>Key versioning, rotation and revocation</li><li>Separate policy, approval and execution boundaries</li><li>Audit integrity with independent off-host anchoring</li></ul></div><div class="trust-diagram"><div class="diagram-box">Remote verifier</div><div class="diagram-line">↓ attestation evidence</div><div class="diagram-box enclave">TEE security core</div><div class="diagram-line">↑ verified measurement</div><div class="diagram-box">Key management service</div><small>Conceptual trust flow — implementation and threat-model validation required.</small></div></div>
+    </section>
+    <section id="demo" class="section demo-section">
+      <div class="wrap"><div class="section-heading"><div><div class="eyebrow">INTERACTIVE SANDBOX</div><h2>See a policy decision <em>in action.</em></h2></div><p>Choose a sample request to see how a policy-first gateway could classify it. This is a local frontend simulation, not a live security gateway.</p></div>
+        <div class="demo-grid"><div class="glass request-box"><div class="panel-label">SIMULATED AGENT REQUEST</div><button class="request active" data-action="read"><span>↗</span><span><b>Read customer record</b><small>GET /customers/1042</small></span><kbd>LOW RISK</kbd></button><button class="request" data-action="write"><span>✎</span><span><b>Update payment details</b><small>POST /payments/update</small></span><kbd>HIGH IMPACT</kbd></button><button class="request" data-action="delete"><span>⌫</span><span><b>Delete production database</b><small>DELETE /database/production</small></span><kbd>CRITICAL</kbd></button><button class="request" data-action="burst"><span>⇶</span><span><b>Repeated API requests</b><small>12 requests in a short window</small></span><kbd>VELOCITY</kbd></button></div>
+        <div class="glass decision-box"><div class="panel-label">POLICY ENGINE / RESULT</div><div id="decisionIcon" class="decision-icon allowed">✓</div><div id="decisionTitle" class="decision-title">Allowed</div><p id="decisionText">Read-only access matches the sample policy. The request can proceed in this simulation.</p><div class="decision-meta"><span>POLICY</span><b id="decisionPolicy">READ_SCOPE_ALLOW</b></div><div class="decision-meta"><span>REQUIRES HUMAN</span><b id="decisionHuman">NO</b></div><div class="decision-meta"><span>EXECUTION</span><b id="decisionExec">SIMULATED</b></div><div class="notice">Demo only — no external API is called and no real action is performed.</div></div></div>
+      </div>
+    </section>
+    <section class="section wrap"><div class="section-heading"><div><div class="eyebrow">WHY AGENTSHIELD</div><h2>Bridging the <em>governance gap.</em></h2></div><p>Agent frameworks make tool use possible. Teams still need a consistent enforcement point between model-generated intent and real-world effects.</p></div><div class="gap-grid"><div class="glass gap-card"><h3>Market gap</h3><p>Agent permissions can be broad, policy logic can be scattered across integrations, and high-impact actions may lack consistent approval and audit controls.</p></div><div class="glass gap-card"><h3>Our USP</h3><p>A deterministic, tool-agnostic policy enforcement layer that combines scoped access, human gates, rate controls and verifiable security boundaries.</p></div><div class="glass gap-card"><h3>Trade-offs</h3><p>Additional latency and integration work; policy quality is critical; TEE deployment and attestation add operational complexity and do not eliminate every threat.</p></div></div></section>
+    <section id="roadmap" class="section roadmap wrap"><div class="eyebrow">BUILDING TOWARD PRODUCTION</div><h2>From simulation to <em>trusted execution.</em></h2><div class="roadmap-list"><div><b>01</b><strong>Prototype</strong><span>Frontend policy simulation and UX validation</span><label>Current demo</label></div><div><b>02</b><strong>Enforcement MVP</strong><span>Backend PEP, schemas, identity and real tool adapters</span><label>Next</label></div><div><b>03</b><strong>Governance layer</strong><span>Approval workflow, durable audit and cumulative budgets</span><label>Planned</label></div><div><b>04</b><strong>Confidential core</strong><span>TEE deployment, remote attestation and controlled key release</span><label>Research</label></div></div></section>
+    <section class="closing wrap"><div class="glass"><div class="eyebrow">AGENTSHIELD</div><h2>Give agents capability.<br><em>Keep humans in control.</em></h2><a class="button primary" href="#demo">Try the simulation ↗</a></div></section>
+  </main>
+  <footer class="footer wrap"><a class="brand" href="#"><span class="brand-mark">A</span> Agent<span>Shield</span></a><span>Concept prototype · Built for responsible agentic systems</span><a href="#top">Back to top ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
