@@ -89,6 +89,26 @@
         </div>
         <div class="glass api-records"><div class="records-head"><div><div class="panel-label">RECORD EXPLORER</div><h3>Fetched sample records</h3></div><span id="recordCount">0 records</span></div><div id="apiRecords" class="api-record-list"><p class="muted">No records loaded yet.</p></div></div>
         <div class="glass api-audit"><div class="records-head"><div><div class="panel-label">LOCAL AUDIT TRAIL</div><h3>Recent demo activity</h3></div><button id="clearAudit" class="text-button" type="button">Clear local log</button></div><div id="apiAudit" class="audit-list"><p class="muted">No activity yet.</p></div></div>
+
+        <div class="glass vault-panel" id="secure-vault">
+          <div class="section-heading vault-heading"><div><div class="eyebrow">ENCRYPTED DATABASE · SUPABASE</div><h2>Private event <em>vault.</em></h2></div><p>Sign in, then encrypt event contents in this browser before saving them to your account's database.</p></div>
+          <div class="vault-status" id="vaultStatus" role="status">Database not configured. Follow the setup guide in README.md.</div>
+          <div class="vault-auth">
+            <label>Email<input id="vaultEmail" type="email" autocomplete="email" placeholder="you@example.com"></label>
+            <label>Account password<input id="vaultAccountPassword" type="password" autocomplete="current-password" placeholder="Supabase account password"></label>
+            <div class="vault-actions"><button class="button primary" id="vaultSignIn" type="button">Sign in</button><button class="button ghost" id="vaultSignUp" type="button">Create account</button><button class="text-button" id="vaultSignOut" type="button" hidden>Sign out</button></div>
+          </div>
+          <div class="vault-divider"></div>
+          <form id="vaultForm" class="vault-form">
+            <label>Encryption passphrase<input id="vaultPassphrase" type="password" autocomplete="new-password" minlength="12" placeholder="At least 12 characters" required></label>
+            <p class="api-footnote">This passphrase derives your AES-256-GCM key in your browser. It is never sent to Supabase or saved by this page. If you lose it, encrypted records cannot be recovered.</p>
+            <label>Event title<input id="vaultTitle" maxlength="100" placeholder="Security policy event" required></label>
+            <label>Event details<textarea id="vaultBody" rows="3" maxlength="2000" placeholder="Sensitive content is encrypted before upload." required></textarea></label>
+            <div class="vault-actions"><button class="button primary" type="submit" id="vaultSave" disabled>Encrypt & save ↗</button><button class="button ghost" type="button" id="vaultLoad" disabled>Load & decrypt records</button></div>
+          </form>
+          <div class="vault-records" id="vaultRecords"><p class="muted">Sign in and configure Supabase to use encrypted storage.</p></div>
+          <p class="api-disclaimer"><strong>Security note:</strong> AES-GCM protects event contents before upload. Account IDs and timestamps remain database metadata. This browser-only design does not protect against compromised devices, malicious page scripts, weak passphrases, or phishing. Do not store highly sensitive or regulated data in this prototype.</p>
+        </div>
         <p class="api-disclaimer"><strong>Prototype disclosure:</strong> this page calls a real public HTTP API. DummyJSON returns sample data; its create endpoint simulates POST responses and does not persist new records on its server. Locally saved demo activity stays in this browser only. This is not a production policy gateway.</p>
       </div>
     </section>
