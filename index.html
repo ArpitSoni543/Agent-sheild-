@@ -63,6 +63,35 @@
         <div class="glass decision-box"><div class="panel-label">POLICY ENGINE / RESULT</div><div id="decisionIcon" class="decision-icon allowed">✓</div><div id="decisionTitle" class="decision-title">Allowed</div><p id="decisionText">Read-only access matches the sample policy. The request can proceed in this simulation.</p><div class="decision-meta"><span>POLICY</span><b id="decisionPolicy">READ_SCOPE_ALLOW</b></div><div class="decision-meta"><span>REQUIRES HUMAN</span><b id="decisionHuman">NO</b></div><div class="decision-meta"><span>EXECUTION</span><b id="decisionExec">SIMULATED</b></div><div class="notice">Demo only — no external API is called and no real action is performed.</div></div></div>
       </div>
     </section>
+    <section id="api-lab" class="section api-section">
+      <div class="wrap">
+        <div class="section-heading"><div><div class="eyebrow">LIVE REST API LAB</div><h2>Connect data.<br><em>Observe every action.</em></h2></div><p>Load sample records from a public REST API, submit a new demo event, and inspect the response. AgentShield policy checks run in this browser demo before the request is sent.</p></div>
+        <div class="api-toolbar glass">
+          <div><span class="api-dot"></span><strong>API connection</strong><small id="apiStatus">Not connected yet</small></div>
+          <button id="loadApiData" class="button primary" type="button">Connect & load records ↗</button>
+        </div>
+        <div class="api-grid">
+          <div class="glass api-panel">
+            <div class="panel-label">CREATE DEMO EVENT · POST /posts/add</div>
+            <form id="apiCreateForm">
+              <label for="eventTitle">Event title</label><input id="eventTitle" name="title" maxlength="90" required placeholder="e.g. Agent requested invoice export">
+              <label for="eventBody">Event details</label><textarea id="eventBody" name="body" rows="4" maxlength="500" required placeholder="Describe the action and its context…"></textarea>
+              <label for="eventUser">Demo user ID</label><input id="eventUser" name="userId" type="number" min="1" max="9999" value="1" required>
+              <button class="button primary" type="submit">Evaluate policy & send POST ↗</button>
+            </form>
+            <p class="api-footnote">No credentials required. Do not enter personal or confidential information.</p>
+          </div>
+          <div class="glass api-panel">
+            <div class="panel-label">LIVE API RESPONSE</div>
+            <div id="apiResult" class="api-result" aria-live="polite">Connect to load sample data. API responses will appear here.</div>
+            <div class="api-source">Provider: <a href="https://dummyjson.com/docs/posts" target="_blank" rel="noopener">DummyJSON Posts API</a></div>
+          </div>
+        </div>
+        <div class="glass api-records"><div class="records-head"><div><div class="panel-label">RECORD EXPLORER</div><h3>Fetched sample records</h3></div><span id="recordCount">0 records</span></div><div id="apiRecords" class="api-record-list"><p class="muted">No records loaded yet.</p></div></div>
+        <div class="glass api-audit"><div class="records-head"><div><div class="panel-label">LOCAL AUDIT TRAIL</div><h3>Recent demo activity</h3></div><button id="clearAudit" class="text-button" type="button">Clear local log</button></div><div id="apiAudit" class="audit-list"><p class="muted">No activity yet.</p></div></div>
+        <p class="api-disclaimer"><strong>Prototype disclosure:</strong> this page calls a real public HTTP API. DummyJSON returns sample data; its create endpoint simulates POST responses and does not persist new records on its server. Locally saved demo activity stays in this browser only. This is not a production policy gateway.</p>
+      </div>
+    </section>
     <section class="section wrap"><div class="section-heading"><div><div class="eyebrow">WHY AGENTSHIELD</div><h2>Bridging the <em>governance gap.</em></h2></div><p>Agent frameworks make tool use possible. Teams still need a consistent enforcement point between model-generated intent and real-world effects.</p></div><div class="gap-grid"><div class="glass gap-card"><h3>Market gap</h3><p>Agent permissions can be broad, policy logic can be scattered across integrations, and high-impact actions may lack consistent approval and audit controls.</p></div><div class="glass gap-card"><h3>Our USP</h3><p>A deterministic, tool-agnostic policy enforcement layer that combines scoped access, human gates, rate controls and verifiable security boundaries.</p></div><div class="glass gap-card"><h3>Trade-offs</h3><p>Additional latency and integration work; policy quality is critical; TEE deployment and attestation add operational complexity and do not eliminate every threat.</p></div></div></section>
     <section id="roadmap" class="section roadmap wrap"><div class="eyebrow">BUILDING TOWARD PRODUCTION</div><h2>From simulation to <em>trusted execution.</em></h2><div class="roadmap-list"><div><b>01</b><strong>Prototype</strong><span>Frontend policy simulation and UX validation</span><label>Current demo</label></div><div><b>02</b><strong>Enforcement MVP</strong><span>Backend PEP, schemas, identity and real tool adapters</span><label>Next</label></div><div><b>03</b><strong>Governance layer</strong><span>Approval workflow, durable audit and cumulative budgets</span><label>Planned</label></div><div><b>04</b><strong>Confidential core</strong><span>TEE deployment, remote attestation and controlled key release</span><label>Research</label></div></div></section>
     <section class="closing wrap"><div class="glass"><div class="eyebrow">AGENTSHIELD</div><h2>Give agents capability.<br><em>Keep humans in control.</em></h2><a class="button primary" href="#demo">Try the simulation ↗</a></div></section>
