@@ -1,5 +1,8 @@
 # AgentShield
 
+**Live website:** https://arpitsoni543.github.io/Agent-sheild-/  
+**GitHub repository:** https://github.com/ArpitSoni543/Agent-sheild-
+
 **Let AI act. Keep control.**
 
 A glassmorphism frontend concept for an AI-agent governance and security layer.
