@@ -60,3 +60,87 @@
 .vault-record small{font-size:9px;color:var(--cyan)}
 .vault-delete{flex-shrink:0}
 @media(max-width:650px){.vault-auth,.vault-form{grid-template-columns:1fr}.vault-form>label,.vault-form>.api-footnote,.vault-form>.vault-actions{grid-column:1}}
+
+
+/* Mobile-first refinements: touch targets, readable layouts and safe-area spacing */
+html{scroll-padding-top:76px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{min-width:320px}
+button,a,input,textarea{touch-action:manipulation}
+button,.button,.nav-cta,.text-button{min-height:44px}
+input,textarea{font-size:16px!important}
+section[id],.vault-panel{scroll-margin-top:76px}
+@media(max-width:768px){
+  .wrap{width:calc(100% - 32px)}
+  .nav{position:relative;gap:10px;height:auto;min-height:68px;padding:10px 0;flex-wrap:wrap}
+  .brand{font-size:18px}
+  .nav-cta{margin-left:auto;white-space:nowrap}
+  .hero{min-height:0;padding:52px 0 48px;gap:28px}
+  .hero h1{font-size:clamp(43px,11vw,58px);letter-spacing:-1.8px}
+  .hero-lead{font-size:15px;line-height:1.7}
+  .hero-actions{display:grid;grid-template-columns:1fr}
+  .hero-actions .button{justify-content:center;width:100%}
+  .hero-visual{height:360px}
+  .orbital{height:225px}
+  .orbit-one{width:min(62vw,240px)}
+  .orbit-two{width:min(82vw,320px)}
+  .metrics{margin-bottom:62px;padding:20px 0}
+  .metrics div{min-height:42px}
+  .section{padding:24px 0 68px}
+  .section-heading{margin-bottom:25px}
+  .section-heading h2,.section h2{font-size:clamp(31px,8vw,42px);letter-spacing:-1.2px}
+  .feature-grid{gap:12px}
+  .feature{padding:20px}
+  .arch-flow{gap:8px}
+  .arch-node{padding:20px}
+  .trust-panel{gap:26px}
+  .demo-grid,.api-grid{gap:12px}
+  .request-box,.decision-box,.api-panel{padding:18px}
+  .request{min-height:62px;padding:12px;gap:9px}
+  .request b{font-size:12px;line-height:1.35}
+  .request small{overflow-wrap:anywhere}
+  .api-toolbar,.api-records,.api-audit{padding:16px}
+  .api-toolbar .button{width:100%;justify-content:center}
+  .api-result{min-height:180px;max-height:280px}
+  .vault-panel{padding:18px}
+  .vault-auth,.vault-form{gap:12px}
+  .vault-actions{align-items:stretch}
+  .vault-actions .button{justify-content:center;flex:1 1 130px}
+  .vault-record{flex-direction:column}
+  .vault-delete{align-self:flex-start}
+  .roadmap-list>div{padding:16px 4px}
+  .closing{padding-bottom:55px}
+  .closing>.glass{padding:42px 18px}
+  .footer{padding-bottom:max(20px,env(safe-area-inset-bottom))}
+}
+@media(max-width:420px){
+  .wrap{width:calc(100% - 26px)}
+  .nav{min-height:62px}
+  .brand{font-size:16px;gap:6px}
+  .brand-mark{width:26px;height:26px}
+  .nav-cta{font-size:10px;padding:8px}
+  .hero{padding-top:40px}
+  .hero h1{font-size:44px}
+  .hero-visual{height:335px;padding:13px}
+  .visual-top{font-size:8px}
+  .visual-status{gap:8px}
+  .visual-status small{font-size:8px}
+  .visual-status strong{font-size:10px}
+  .metrics{column-gap:8px;row-gap:12px}
+  .metrics div{align-items:flex-start;flex-direction:column;gap:3px}
+  .metrics span{font-size:10px}
+  .feature{padding:17px}
+  .trust-panel{padding:17px}
+  .diagram-box{width:100%}
+  .records-head{align-items:flex-start}
+  .records-head h3{font-size:15px}
+  .api-records,.api-audit{padding:15px}
+  .vault-panel{padding:15px}
+  .vault-actions{flex-direction:column;align-items:stretch}
+  .vault-actions .button,.vault-actions .text-button{width:100%}
+  .roadmap-list>div{grid-template-columns:28px minmax(0,1fr) 66px}
+  .roadmap-list strong{font-size:12px}
+  .roadmap-list label{font-size:8px;padding:5px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
