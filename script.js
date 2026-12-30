@@ -21,3 +21,19 @@ close?.addEventListener("click",()=>{panel.hidden=true;launch.setAttribute("aria
 chatForm?.addEventListener("submit",e=>{e.preventDefault();ask(input.value);input.value=""});
 document.querySelectorAll("[data-question]").forEach(b=>b.addEventListener("click",()=>ask(b.dataset.question)));
 })();
+
+/* AgentShield agent workspace MVP: local previews and downloadable configuration only. */
+(()=>{const examples={
+research:"Sample workflow: define the research question → list evidence to collect → compare source credibility → draft a structured summary. No external browsing occurs in this preview.",
+support:"Sample workflow: classify the question → draft a polite response → flag missing details → route sensitive or unresolved cases to a human reviewer.",
+policy:"Sample workflow: inspect the proposed action → check allowed capability and impact → return allow, review or deny recommendation. No action is executed."
+};
+document.querySelectorAll(".agent-run").forEach(button=>button.addEventListener("click",()=>{const box=document.getElementById("output-"+button.dataset.agent);if(box){box.textContent=examples[button.dataset.agent]||"Preview unavailable.";box.classList.add("visible");button.textContent="Workflow previewed ✓"}}));
+const form=document.getElementById("agent-builder-form");let config=null;
+const get=id=>document.getElementById(id);
+function build(){const caps=[];if(get("cap-read").checked)caps.push("read_approved_information");if(get("cap-draft").checked)caps.push("draft_text");if(get("cap-web").checked)caps.push("public_web_search_future_integration");if(get("cap-write").checked)caps.push("write_connected_systems_human_approval_required");
+config={product:"AgentShield MVP",name:get("agent-name").value.trim()||"My Agent",role:get("agent-role").value,instructions:get("agent-instructions").value.trim(),capabilities:caps,guardrails:{human_approval_for_high_impact:get("cap-approval").checked,audit_events:get("cap-audit").checked},status:"draft_configuration_only",runtime:"not_connected"};get("preview-name").textContent=config.name;get("preview-role").textContent=config.role;get("preview-access").textContent=caps.length?caps.join(" · "):"No capabilities selected";const rules=[];if(config.guardrails.human_approval_for_high_impact)rules.push("Human approval for high-impact actions");if(config.guardrails.audit_events)rules.push("Audit events enabled");get("preview-guardrails").textContent=rules.join(" · ")||"No guardrails selected";get("builder-status").textContent="Configuration generated locally. Export the JSON to save this draft; no agent has been deployed.";return config}
+if(form){form.addEventListener("submit",e=>{e.preventDefault();build()});form.querySelectorAll("input,select,textarea").forEach(el=>el.addEventListener("change",build));build()}
+get("export-agent")?.addEventListener("click",()=>{const data=build();const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=(data.name.toLowerCase().replace(/[^a-z0-9]+/g,"-")||"agent")+"-config.json";a.click();URL.revokeObjectURL(url);get("builder-status").textContent="Configuration JSON export started."});
+const demo=document.getElementById("demo-request-form");demo?.addEventListener("submit",e=>{e.preventDefault();const status=get("demo-request-status");status.textContent="Your demo request is ready. Email delivery needs the AgentShield owner inbox address to be configured; no message has been sent.";status.classList.add("status-ok")});
+})();
