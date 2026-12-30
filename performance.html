@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f4f7fc">
+<meta name="description" content="AgentShield performance engineering playbook: frontend delivery, caching, database query analysis and indexing recommendations.">
+<title>Performance — AgentShield</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="glow g1"></div><div class="glow g2"></div>
+<header class="nav wrap">
+<a class="brand" href="index.html"><span class="mark">A</span>Agent<span>Shield</span></a>
+<button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="main-nav">☰</button>
+<nav id="main-nav"><a href="index.html">Home</a><a href="platform.html">Platform</a><a href="security.html">Security</a><a href="business.html">Business</a><a href="performance.html" aria-current="page">Performance</a><a href="index.html#customer-support">Support</a></nav>
+<a class="nav-cta" href="platform.html#demo">Explore demo ↗</a>
+</header>
+<main>
+<section class="page-hero wrap"><div class="eyebrow">ENGINEERING PLAYBOOK / PERFORMANCE</div><h1>Make every request<br><em>feel fast.</em></h1><p class="lead">A practical optimization checklist inspired by the supplied short video. Apply measurement first, then improve asset delivery, caching and data access without weakening AgentShield's security controls.</p></section>
+<section class="section wrap">
+<div class="section-head"><div><div class="eyebrow">01 / FRONTEND DELIVERY</div><h2>Ship less.<br><em>Load smarter.</em></h2></div><p>Keep the first screen responsive on mobile networks. Defer non-critical work and deliver static assets efficiently.</p></div>
+<div class="performance-grid">
+<article class="glass performance-card"><span class="performance-number">01</span><h3>Lazy-load offscreen media</h3><p>Use native lazy loading for below-the-fold images and embeds. Keep the main hero asset eager when it is needed for the first viewport.</p><code>loading="lazy" decoding="async"</code></article>
+<article class="glass performance-card"><span class="performance-number">02</span><h3>Use a CDN</h3><p>Serve versioned static assets from an edge cache close to visitors. Set cache rules carefully so HTML can refresh while fingerprinted assets remain cached.</p><code>Cache-Control: public, max-age=31536000, immutable</code></article>
+<article class="glass performance-card"><span class="performance-number">03</span><h3>Minify production assets</h3><p>Minify CSS and JavaScript, remove unused styles and avoid shipping duplicate libraries. Keep source maps private if they expose internal source details.</p><code>Build → minify → verify</code></article>
+<article class="glass performance-card"><span class="performance-number">04</span><h3>Cache deliberately</h3><p>Cache safe, repeatable reads with explicit expiry and invalidation. Never cache user-specific secrets or authorization decisions across identities.</p><code>Cache key + TTL + invalidation</code></article>
+</div>
+</section>
+<section class="section wrap">
+<div class="section-head"><div><div class="eyebrow">02 / DATA LAYER</div><h2>Find the slow query.<br><em>Then fix the cause.</em></h2></div><p>The video also calls out query analysis and indexing. These apply when AgentShield gains a real backend and persistent audit/event storage; this static GitHub Pages demo currently has no database.</p></div>
+<div class="glass query-panel">
+<div class="query-step"><b>1</b><div><h3>Measure query latency</h3><p>Capture representative slow queries and inspect frequency, duration, rows scanned and query plans.</p></div></div>
+<div class="query-step"><b>2</b><div><h3>Run EXPLAIN ANALYZE</h3><p>Use your database's plan-analysis command in a safe staging environment to see actual execution work, joins, scans and row estimates.</p><code>EXPLAIN ANALYZE SELECT ...;</code></div></div>
+<div class="query-step"><b>3</b><div><h3>Add indexes based on evidence</h3><p>Index columns used by frequent filters, joins and ordering only after reviewing query plans and write overhead. Avoid indexing every column.</p></div></div>
+<div class="query-step"><b>4</b><div><h3>Re-measure and monitor</h3><p>Compare p50/p95 latency, database load and write performance before and after. Keep a rollback path for schema changes.</p></div></div>
+</div>
+</section>
+<section class="section wrap">
+<div class="section-head"><div><div class="eyebrow">03 / AGENTSHIELD APPLICATION</div><h2>Fast without<br><em>weakening security.</em></h2></div><p>Performance improvements must preserve policy correctness, tenant separation and auditable decisions.</p></div>
+<div class="three">
+<div class="glass feature"><div class="feature-icon">⚡</div><h3>Keep checks local</h3><p>Where architecture permits, evaluate deterministic policies close to the gateway to reduce avoidable network round trips.</p></div>
+<div class="glass feature"><div class="feature-icon">◈</div><h3>Cache policy safely</h3><p>Cache immutable policy bundles by version and tenant. Re-check identity, policy version and revocation before sensitive actions.</p></div>
+<div class="glass feature"><div class="feature-icon">⌁</div><h3>Make audit writes resilient</h3><p>Use bounded queues and durable delivery for audit events. Never silently drop security-critical records to improve a latency metric.</p></div>
+</div>
+<div class="performance-disclosure"><b>Implementation status</b><p>This page is an engineering recommendation based on the supplied video, not a claim that a CDN, database, production cache or backend query optimizer is already deployed. The current website is a static frontend demo hosted on GitHub Pages. Benchmark changes before describing them as measured improvements.</p></div>
+</section>
+</main>
+<footer class="footer wrap"><a class="brand" href="index.html"><span class="mark">A</span>Agent<span>Shield</span></a><span>Performance engineering · prototype guidance</span><a href="index.html#customer-support">Customer support ↗</a></footer>
+<script src="script.js"></script>
+</body></html>
