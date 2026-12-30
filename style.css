@@ -136,3 +136,14 @@
 .implementation-note{margin:0 auto 35px;padding:16px 18px;border:1px solid #eadfbd;border-radius:14px;background:#fffaf0d9;color:#765d2e;font-size:10px;line-height:1.7}
 @media(max-width:850px){.agent-library{grid-template-columns:1fr 1fr}.builder-layout{grid-template-columns:1fr}.builder-preview{position:static}}
 @media(max-width:600px){.agents-hero{padding:58px 0 38px}.agents-hero h1{letter-spacing:-1.8px}.agent-library{grid-template-columns:1fr}.agent-card{min-height:unset}.demo-request{grid-template-columns:1fr;padding:21px}.ios-ui .nav{padding:0 12px}}
+
+.live-chat{max-width:850px;margin:auto;padding:22px;border:1px solid rgba(255,255,255,.9);border-radius:24px;background:rgba(255,255,255,.72);backdrop-filter:blur(24px);box-shadow:0 18px 55px rgba(35,55,95,.1)}
+.chat-config{display:grid;grid-template-columns:1fr 1fr;gap:12px}.chat-config label{display:grid;gap:6px;font-size:11px;font-weight:700;color:#58677f}
+.chat-config select{padding:11px;border:1px solid #dce4f0;border-radius:12px;background:#fff;color:#24334c}
+.live-messages{display:flex;flex-direction:column;gap:12px;min-height:180px;max-height:420px;overflow:auto;margin:18px 0;padding:14px;border-radius:16px;background:#f4f7fc}
+.chat-bubble{max-width:88%;padding:12px 14px;border-radius:15px;font-size:12px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.chat-bubble.assistant{align-self:flex-start;background:#fff;border:1px solid #e4eaf3;color:#35445d}
+.chat-bubble.user{align-self:flex-end;background:#e4f0ff;color:#174b88}
+.live-chat-form{display:flex;gap:10px;align-items:end}.live-chat-form textarea{flex:1;resize:vertical;min-height:48px;border:1px solid #dce4f0;border-radius:14px;padding:12px;font:12px 'DM Sans';background:#fff}
+.live-chat-form button{border:0;cursor:pointer}.live-chat>p{font-size:10px;color:#77849a;line-height:1.6}
+@media(max-width:600px){.chat-config{grid-template-columns:1fr}.live-chat{padding:14px}.live-chat-form{align-items:stretch;flex-direction:column}}
