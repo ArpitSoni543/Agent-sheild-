@@ -28,6 +28,13 @@ jobs:
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
 
+      - name: Validate website entry point
+        run: |
+          test -f index.html
+          test -f style.css
+          test -f script.js
+          test -f performance.html
+
       - name: Upload website files
         uses: actions/upload-pages-artifact@v3
         with:
