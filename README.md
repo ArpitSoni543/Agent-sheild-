@@ -23,3 +23,16 @@ The repository includes a GitHub Actions workflow at `.github/workflows/deploy-p
 
 ## Performance notes
 The performance page is guidance, not a claim of deployed CDN, database, or backend optimization. The current site is static; database query analysis and indexing apply to a future backend.
+
+## Live AI and demo email backend
+
+The static GitHub Pages site cannot safely hold provider API keys or run server-side API routes. This repository now includes Vercel serverless endpoints in `api/` and a `vercel.json` configuration. Deploy this repository to Vercel to activate live inference and email delivery.
+
+Configure these **server-side environment variables** in Vercel (never commit them or paste them into website code):
+- `OPENAI_API_KEY` — optional OpenAI credential.
+- `OPENAI_MODEL` — optional model name; defaults to `gpt-4o-mini`.
+- `OLLAMA_BASE_URL` — optional securely reachable Ollama server base URL. A hosted Vercel function cannot access Ollama bound only to localhost on a personal computer.
+- `OLLAMA_MODEL` — optional Ollama model; defaults to `llama3.2`.
+- `RESEND_API_KEY`, `DEMO_REQUEST_EMAIL`, `DEMO_FROM_EMAIL` — required for demo email delivery; the sender domain must be verified with Resend.
+
+GitHub Pages serves only the static UI. It does not execute `api/*.js`. The live chat and demo email therefore require Vercel deployment and server environment configuration. No API key is included in this repository. Add authentication, persistent rate limiting, abuse monitoring and usage limits before public production use.
