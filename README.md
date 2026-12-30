@@ -1,21 +1,20 @@
 # AgentShield — Light Glass Edition
 
-**Repository:** https://github.com/ArpitSoni543/Agent-sheild-
-
-A responsive, light-theme glassmorphism website presenting AgentShield, a proposed runtime security and governance layer for autonomous AI agents.
+A responsive, mobile-first website presenting AgentShield, a proposed runtime security and governance layer for autonomous AI agents.
 
 ## Pages
-- `index.html` — product landing page, capabilities and control-path overview.
-- `platform.html` — technical architecture, proposed TEE attestation flow, security boundaries and the interactive policy simulator (second page).
-- `business.html` — market gap, USP, proposed pricing hypotheses, customer segments, illustrative costs and roadmap.
-- `style.css` — responsive light glass visual system.
-- `script.js` — local sample-policy simulation.
+- `index.html` — landing page and product overview.
+- `platform.html` — reference architecture, proposed TEE attestation flow, security boundaries and interactive policy simulator.
+- `security.html` — threat model, control matrix and implementation status.
+- `business.html` — market gap, USP, customer segments, pricing hypotheses, illustrative MVP costs and roadmap.
+- `style.css` — responsive light glassmorphism design system and accessible mobile navigation.
+- `script.js` — local policy simulation and mobile navigation behaviour.
 
 ## Run locally
-Open `index.html` or run `py -m http.server 8000`, then visit http://localhost:8000.
+Open `index.html`, or run `py -m http.server 8000` and visit http://localhost:8000.
 
 ## Prototype disclosure
-The simulator is frontend-only: it does not call an API or execute real actions. TEE protection, remote attestation and key release are proposed architecture, not implemented controls. Pricing and cost figures are planning hypotheses, not validated quotes. Do not treat this website as a production security product.
+The policy simulator is frontend-only and does not call APIs or execute real actions. The production gateway, TEE protection, remote attestation and key release are proposed architecture, not implemented controls. Pricing and cost figures are planning hypotheses, not validated vendor quotes. This website is not a production security product.
 
 ## GitHub Pages
-In Settings → Pages, choose Deploy from a branch, select `main` and `/(root)`. After the Pages build completes, the site should be available at `https://arpitsoni543.github.io/Agent-sheild-/`.
+The repository includes a GitHub Actions workflow at `.github/workflows/deploy-pages.yml`. Configure GitHub Pages to use GitHub Actions in Settings → Pages. Expected URL: https://arpitsoni543.github.io/Agent-sheild-/ .
