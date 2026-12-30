@@ -62,3 +62,22 @@
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 @media(max-width:760px){.support-top{grid-template-columns:1fr;padding:18px;margin-top:14px}.support-intro h2{font-size:31px}.support-fields{grid-template-columns:1fr}.support-wide{grid-column:auto}.support-form-foot{display:grid}.support-chat{right:12px;bottom:12px}.chat-panel{width:min(360px,calc(100vw - 24px))}}
 @media(prefers-reduced-motion:reduce){.chat-launch{transition:none}}
+
+/* Performance playbook page */
+.performance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.performance-card{padding:23px;border:1px solid rgba(255,255,255,.9);border-radius:18px;background:rgba(255,255,255,.7);backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.performance-number{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:#eaf1ff;color:var(--blue);font:700 12px 'Space Grotesk'}
+.performance-card h3,.query-step h3{font:600 17px 'Space Grotesk';margin:14px 0 8px}
+.performance-card p,.query-step p{color:var(--muted);font-size:12px;line-height:1.75}
+.performance-card code,.query-step code{display:inline-block;max-width:100%;overflow-wrap:anywhere;padding:8px 10px;border-radius:8px;background:#edf2fb;color:#455b88;font-size:10px}
+.query-panel{padding:20px 24px;border:1px solid rgba(255,255,255,.9);border-radius:18px;background:rgba(255,255,255,.7);backdrop-filter:blur(18px);box-shadow:var(--shadow)}
+.query-step{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.query-step:last-child{border:0}
+.query-step>b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#eaf1ff;color:var(--blue);font:700 13px 'Space Grotesk'}
+.query-step h3{margin:0 0 5px}
+.query-step p{margin:0 0 8px}
+.performance-disclosure{margin-top:22px;padding:18px 20px;border:1px solid #e7d8b5;border-radius:14px;background:rgba(255,250,239,.85);color:#755c2d}
+.performance-disclosure b{font:600 13px 'Space Grotesk'}
+.performance-disclosure p{font-size:11px;line-height:1.7;margin:7px 0 0}
+.nav nav a[aria-current="page"]{color:var(--blue);font-weight:700}
+@media(max-width:760px){.performance-grid{grid-template-columns:1fr}.query-panel{padding:12px 16px}.performance-card{padding:19px}}
