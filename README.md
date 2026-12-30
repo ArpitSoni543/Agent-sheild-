@@ -1,6 +1,6 @@
-# AgentShield — Light Glass Edition
+# SentinelX — Light Glass Edition
 
-A responsive, mobile-first website presenting AgentShield, a proposed runtime security and governance layer for autonomous AI agents.
+A responsive, mobile-first website presenting SentinelX, a proposed runtime security and governance layer for autonomous AI agents.
 
 ## Pages
 - `index.html` — landing page and product overview.
